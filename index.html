@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>統聯客運 時刻表｜蘇澳・羅東・捷運大坪林</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #f4f6f4; color: #222; line-height: 1.5; padding: 16px 12px 32px; }
+  .page { max-width: 640px; margin: 0 auto; }
+  header { background: #009444; color: #fff; border-radius: 14px 14px 0 0; padding: 20px 20px 16px; text-align: center; }
+  header .brand { font-size: 15px; font-weight: 700; letter-spacing: 2px; opacity: .95; }
+  header h1 { font-size: 34px; letter-spacing: 10px; margin: 4px 0 0; }
+  header .en { font-size: 14px; letter-spacing: 3px; opacity: .85; }
+  header .tel { margin-top: 10px; font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+  .nav { display: flex; gap: 8px; background: #009444; padding: 0 12px 12px; border-radius: 0 0 14px 14px; position: sticky; top: 0; z-index: 5; }
+  .nav a { flex: 1; text-align: center; background: rgba(255,255,255,.16); color: #fff; text-decoration: none; font-size: 15px; font-weight: 700; padding: 9px 4px; border-radius: 8px; }
+  .nav a:active { background: rgba(255,255,255,.32); }
+  .legend { background: #fff; border: 1px solid #dfe5df; border-top: none; padding: 12px 16px; font-size: 14px; color: #444; }
+  .legend .tag { display: inline-block; background: #e6f4ec; color: #007a37; border: 1px solid #bfe3cd; font-weight: 700; border-radius: 6px; padding: 0 7px; margin-right: 4px; }
+  section { background: #fff; border: 1px solid #dfe5df; border-radius: 14px; margin-top: 16px; overflow: hidden; }
+  section h2 { background: #eaf6ee; color: #007a37; font-size: 20px; padding: 13px 16px; border-bottom: 1px solid #dfe5df; }
+  section h2 small { float: right; font-size: 13px; color: #5a6b5f; font-weight: 400; line-height: 28px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 13px; color: #777; text-align: left; padding: 9px 16px 7px; border-bottom: 1px solid #eee; }
+  th:nth-child(2), td:nth-child(2) { text-align: center; }
+  th:nth-child(3), td:nth-child(3) { text-align: right; }
+  td { font-size: 18px; padding: 9px 16px; border-bottom: 1px solid #f0f0f0; }
+  tr:last-child td { border-bottom: none; }
+  td.route { font-weight: 700; color: #007a37; }
+  td.time { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+  td.days { font-size: 15px; color: #555; }
+  tr.kamalan td.days { color: #007a37; font-weight: 700; }
+  tr.extra td { background: #fffde7; }
+  tr.extra td.days { color: #b58900; }
+  tr.next td { background: #fff8e1; }
+  tr.next td.time::after { content: "下一班"; display: inline-block; background: #f9a825; color: #fff; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; letter-spacing: 0; }
+  .done-note { display: none; padding: 10px 16px; font-size: 14px; color: #888; border-top: 1px solid #f0f0f0; }
+  .done-note.show { display: block; }
+  footer { margin-top: 16px; background: #fff; border: 1px solid #dfe5df; border-radius: 14px; padding: 14px 16px; font-size: 14px; color: #555; }
+  footer p + p { margin-top: 6px; }
+  footer b { color: #222; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">統聯客運　UBUS</div>
+    <h1>時刻表</h1>
+    <div class="en">Timetable</div>
+    <div class="tel">客服專線 0800-676-676</div>
+  </header>
+  <nav class="nav">
+    <a href="#suao">蘇澳發</a>
+    <a href="#luodong">羅東轉運站發</a>
+    <a href="#dapinglin">捷運大坪林站發</a>
+  </nav>
+  <div class="legend"><span class="tag">#</span> 為葛瑪蘭客運行駛之班次，其餘為統聯客運行駛。所有班次皆為每日行駛。<br>黃底為 2026-12-15 起機動增開的加班班次（皆為葛瑪蘭客運）。</div>
+
+  <section id="suao">
+    <h2>蘇澳發 <small>往台北方向</small></h2>
+    <table>
+      <thead><tr><th>路線</th><th>時刻</th><th>行駛日</th></tr></thead>
+      <tbody>
+        <tr class="kamalan" data-time="06:30"><td class="route">F01</td><td class="time">06:30</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan" data-time="10:00"><td class="route">F01</td><td class="time">10:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan" data-time="21:30"><td class="route">F01</td><td class="time">21:30</td><td class="days"># 每日</td></tr>
+      </tbody>
+    </table>
+    <div class="done-note">今日末班車已發車。</div>
+  </section>
+
+  <section id="luodong">
+    <h2>羅東轉運站發 <small>往台北方向 · 29 班</small></h2>
+    <table>
+      <thead><tr><th>路線</th><th>時刻</th><th>行駛日</th></tr></thead>
+      <tbody>
+        <tr class="kamalan extra" data-time="06:00"><td class="route">F01A</td><td class="time">06:00</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="06:30"><td class="route">F01A</td><td class="time">06:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan extra" data-time="06:45"><td class="route">F01A</td><td class="time">06:45</td><td class="days">加班 · # 每日</td></tr>
+        <tr class="kamalan" data-time="07:00"><td class="route">F01</td><td class="time">07:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="07:15"><td class="route">F01A</td><td class="time">07:15</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="07:30"><td class="route">F01A</td><td class="time">07:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="08:10"><td class="route">F01A</td><td class="time">08:10</td><td class="days"># 每日</td></tr>
+        <tr data-time="09:00"><td class="route">F01A</td><td class="time">09:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="09:30"><td class="route">F01A</td><td class="time">09:30</td><td class="days"># 每日</td></tr>
+        <tr data-time="10:00"><td class="route">F01A</td><td class="time">10:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="10:30"><td class="route">F01</td><td class="time">10:30</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="10:45"><td class="route">F01A</td><td class="time">10:45</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="11:30"><td class="route">F01A</td><td class="time">11:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan extra" data-time="12:00"><td class="route">F01A</td><td class="time">12:00</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="12:30"><td class="route">F01A</td><td class="time">12:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="13:00"><td class="route">F01A</td><td class="time">13:00</td><td class="days"># 每日</td></tr>
+        <tr data-time="14:00"><td class="route">F01A</td><td class="time">14:00</td><td class="days">每日</td></tr>
+        <tr data-time="15:30"><td class="route">F01A</td><td class="time">15:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="16:00"><td class="route">F01A</td><td class="time">16:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="16:15"><td class="route">F01A</td><td class="time">16:15</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="16:30"><td class="route">F01A</td><td class="time">16:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="17:00"><td class="route">F01A</td><td class="time">17:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="17:30"><td class="route">F01A</td><td class="time">17:30</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="18:00"><td class="route">F01A</td><td class="time">18:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="18:30"><td class="route">F01A</td><td class="time">18:30</td><td class="days"># 每日</td></tr>
+        <tr data-time="19:00"><td class="route">F01A</td><td class="time">19:00</td><td class="days">每日</td></tr>
+        <tr data-time="20:30"><td class="route">F01A</td><td class="time">20:30</td><td class="days">每日</td></tr>
+        <tr data-time="21:30"><td class="route">F01A</td><td class="time">21:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="22:00"><td class="route">F01</td><td class="time">22:00</td><td class="days"># 每日</td></tr>
+      </tbody>
+    </table>
+    <div class="done-note">今日末班車已發車。</div>
+  </section>
+
+  <section id="dapinglin">
+    <h2>捷運大坪林站發 <small>往宜蘭方向 · 29 班</small></h2>
+    <table>
+      <thead><tr><th>路線</th><th>時刻</th><th>行駛日</th></tr></thead>
+      <tbody>
+        <tr class="kamalan extra" data-time="07:00"><td class="route">F01A</td><td class="time">07:00</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="07:30"><td class="route">F01A</td><td class="time">07:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="08:00"><td class="route">F01</td><td class="time">08:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="08:15"><td class="route">F01A</td><td class="time">08:15</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="08:30"><td class="route">F01A</td><td class="time">08:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="09:10"><td class="route">F01A</td><td class="time">09:10</td><td class="days"># 每日</td></tr>
+        <tr data-time="10:00"><td class="route">F01A</td><td class="time">10:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="10:30"><td class="route">F01A</td><td class="time">10:30</td><td class="days"># 每日</td></tr>
+        <tr data-time="11:00"><td class="route">F01A</td><td class="time">11:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="11:30"><td class="route">F01A</td><td class="time">11:30</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="11:45"><td class="route">F01A</td><td class="time">11:45</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="12:30"><td class="route">F01A</td><td class="time">12:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan extra" data-time="13:00"><td class="route">F01A</td><td class="time">13:00</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="13:30"><td class="route">F01A</td><td class="time">13:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="14:00"><td class="route">F01A</td><td class="time">14:00</td><td class="days"># 每日</td></tr>
+        <tr data-time="15:00"><td class="route">F01A</td><td class="time">15:00</td><td class="days">每日</td></tr>
+        <tr data-time="16:30"><td class="route">F01A</td><td class="time">16:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="17:00"><td class="route">F01A</td><td class="time">17:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="17:15"><td class="route">F01A</td><td class="time">17:15</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="17:30"><td class="route">F01A</td><td class="time">17:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan extra" data-time="17:45"><td class="route">F01A</td><td class="time">17:45</td><td class="days">加班 · # 每日</td></tr>
+        <tr class="kamalan" data-time="18:00"><td class="route">F01A</td><td class="time">18:00</td><td class="days"># 每日</td></tr>
+        <tr class="kamalan extra" data-time="18:30"><td class="route">F01A</td><td class="time">18:30</td><td class="days">加班 · # 每日</td></tr>
+        <tr data-time="19:00"><td class="route">F01A</td><td class="time">19:00</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="19:30"><td class="route">F01</td><td class="time">19:30</td><td class="days"># 每日</td></tr>
+        <tr data-time="20:00"><td class="route">F01A</td><td class="time">20:00</td><td class="days">每日</td></tr>
+        <tr data-time="21:30"><td class="route">F01</td><td class="time">21:30</td><td class="days">每日</td></tr>
+        <tr data-time="22:30"><td class="route">F01A</td><td class="time">22:30</td><td class="days">每日</td></tr>
+        <tr class="kamalan" data-time="23:00"><td class="route">F01A</td><td class="time">23:00</td><td class="days"># 每日</td></tr>
+      </tbody>
+    </table>
+    <div class="done-note">今日末班車已發車。</div>
+  </section>
+
+  <footer>
+    <p><b>#</b> 為葛瑪蘭客運行駛之班次。</p>
+    <p>蘇澳至羅東轉運站行車時間約為 <b>30 分鐘</b>。</p>
+    <p><b>2026-12-15 起機動增開班次</b>：羅東發加班 7 班（06:00、06:45、07:15、10:45、12:00、16:15、17:30），捷運大坪林站發加班 7 班（07:00、08:15、11:45、13:00、17:15、17:45、18:30），皆為葛瑪蘭客運，平假日皆行駛。</p>
+    <p>班次如有異動，以統聯客運公告為準。客服專線 0800-676-676。</p>
+  </footer>
+</div>
+<script>
+function markNext() {
+  var now = new Date();
+  var cur = now.getHours() * 60 + now.getMinutes();
+  document.querySelectorAll('section').forEach(function (sec) {
+    var rows = sec.querySelectorAll('tbody tr');
+    var found = false;
+    rows.forEach(function (tr) {
+      tr.classList.remove('next');
+      var t = tr.getAttribute('data-time').split(':');
+      var mins = (+t[0]) * 60 + (+t[1]);
+      if (!found && mins >= cur) { tr.classList.add('next'); found = true; }
+    });
+    sec.querySelector('.done-note').classList.toggle('show', !found);
+  });
+}
+markNext();
+setInterval(markNext, 60000);
+</script>
+</body>
+</html>
